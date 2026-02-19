@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<h1>Courses</h1>
+{% if courses %}
+<div class="card-grid">
+  {% for course in courses %}
+  <article class="card">
+    <h2>{{ course.title }}</h2>
+    <p>{{ course.short_description }}</p>
+    <a class="button" href="{% url 'courses:course_detail' course.pk %}">View course</a>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p>No courses yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}
+<article class="card">
+  <p>
+    <a href="{% url 'courses:course_detail' course.pk %}">← Back to {{ course.title }}</a>
+  </p>
+  <h1>{{ lesson.title }}</h1>
+  <div>{{ lesson.content|linebreaks }}</div>
+</article>
+{% endblock %}
